@@ -1,5 +1,5 @@
 {
-  "ipo_watermark": "2026-12-03",
+  "ipo_watermark": "2026-12-04",
   "notified": {
     "ipo_approval|657A|2026-10-26": {
       "message": "🆕 新規上場承認\n657A HiJoJo Partners（株）（グロース）\n上場承認日: 2026-10-26 / 上場予定日: 2026-11-20",
@@ -4614,7 +4614,7 @@
       "sent_at": "2026-11-10T17:10:02.187914+09:00"
     }
   },
-  "profit_growth_watermark": "2026-12-03",
-  "stop_high_watermark": "2026-12-03",
-  "tdnet_watermark": "2026-12-03"
+  "profit_growth_watermark": "2026-12-04",
+  "stop_high_watermark": "2026-12-04",
+  "tdnet_watermark": "2026-12-04"
 }
