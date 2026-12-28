@@ -19,6 +19,7 @@ from openpyxl.comments import Comment
 
 from src import edinet_client, endpoints, pipeline, regional_stocks
 from src.jquants_client import JQuantsClient
+from src.jst import today_jst
 
 logger = logging.getLogger(__name__)
 
@@ -239,7 +240,7 @@ def build_company_detail_excel(client: JQuantsClient, code: str) -> bytes:
         company_name, regional_markets_string, fallback_current_price = _regional_fallback_info(code)
         if not _has_usable_close(prices) and fallback_current_price is not None:
             fallback_price = fallback_current_price
-            fallback_price_date = regional_stocks._today_jst()
+            fallback_price_date = today_jst()
 
     metrics = pipeline.compute_market_metrics(fins, prices, fallback_price, fallback_price_date)
     listing_date, _recently_listed = pipeline.estimate_listing_date(prices)
@@ -365,7 +366,7 @@ def build_execution_table_excel(client: JQuantsClient, code: str) -> bytes:
         company_name, _regional_markets_string, fallback_current_price = _regional_fallback_info(code)
         if not _has_usable_close(prices_raw) and fallback_current_price is not None:
             fallback_price = fallback_current_price
-            fallback_price_date = regional_stocks._today_jst()
+            fallback_price_date = today_jst()
 
     metrics = pipeline.compute_market_metrics(fins, prices_raw, fallback_price, fallback_price_date)
     used_yfinance = metrics.get("price_source") == "yfinance"
